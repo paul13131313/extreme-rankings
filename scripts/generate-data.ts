@@ -67,7 +67,8 @@ async function generateRanking(topic: typeof topics[0]) {
   console.log(`Generating: ${filename} - ${topic.question}`)
 
   const message = await client.messages.create({
-    model: 'claude-sonnet-4-20250514',
+    model: 'claude-sonnet-5-5',
+    ...({ thinking: { type: 'between_tools' } } as object),
     max_tokens: 2000,
     system: systemPrompt,
     messages: [
